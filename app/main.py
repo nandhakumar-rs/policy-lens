@@ -1,0 +1,24 @@
+from fastapi import FastAPI
+
+from app.api.routes.health import router as health_router
+from app.core.config import get_settings
+
+settings = get_settings()
+
+app = FastAPI(
+    title=settings.app_name,
+    description="Enterprise policy intelligence and RAG API",
+    version=settings.app_version,
+    debug=settings.debug,
+)
+
+app.include_router(health_router)
+
+
+@app.get("/", tags=["System"])
+async def root() -> dict[str, str]:
+    return {
+        "name": settings.app_name,
+        "version": settings.app_version,
+        "environment": settings.app_env,
+    }
