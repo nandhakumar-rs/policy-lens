@@ -4,7 +4,7 @@ from app.schemas.chunks import DocumentChunk
 
 
 class MarkdownSplitter:
-    def __init__(self, max_characters: int = 1200) -> None:
+    def __init__(self, max_characters: int = 600) -> None:
         self.max_characters = max_characters
 
     def split(
