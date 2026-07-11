@@ -1,0 +1,22 @@
+[
+    {
+      "question": "For state tamilnadu, How many well-being leaves are available?",
+      "expected_status": "answered"
+    },
+    {
+      "question": "what is the minimum eligibility to apply for maternity leave for women employees?",
+      "expected_status": "answered"
+    },
+    {
+      "question": "How Loss of pay is calculated for employees?",
+      "expected_status": "answered"
+    },
+    {
+      "question": "Does shoulder surgery leaves comes under injury leave?",
+      "expected_status": "abstain"
+    },
+    {
+      "question": "How compensatory leaves can be applied for employees?",
+      "expected_status": "abstain"
+    }
+  ]

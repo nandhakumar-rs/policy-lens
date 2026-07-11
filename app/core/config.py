@@ -11,6 +11,9 @@ class Settings(BaseSettings):
 
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
 
+    local_llm_base_url: str = "http://localhost:11434"
+    local_llm_model: str = "qwen3:1.7b"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

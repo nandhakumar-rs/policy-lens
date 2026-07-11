@@ -10,6 +10,9 @@ from app.documents.pdf_loader import PDFLoader
 from app.embeddings.service import EmbeddingService
 from app.retrieval.semantic_search import SemanticSearchService
 from app.retrieval.vector_index import InMemoryVectorIndex
+from app.generation.providers.ollama import OllamaGenerationProvider
+from app.generation.rag_service import RAGService
+
 
 router = APIRouter(prefix="/search", tags=["Search"])
 
@@ -24,6 +27,31 @@ search_service = SemanticSearchService(
     embedding_service=embedding_service,
     vector_index=vector_index,
 )
+
+generation_provider = OllamaGenerationProvider()
+
+rag_service = RAGService(
+    search_service=search_service,
+    generation_provider=generation_provider,
+)
+
+class AskRequest(BaseModel):
+    question: str = Field(min_length=1)
+    top_k: int = Field(default=5, ge=1, le=20)
+
+
+class SourceResponse(BaseModel):
+    chunk_id: str
+    page_number: int
+    section_title: str | None
+    score: float
+
+
+class AskResponse(BaseModel):
+    question: str
+    answer: str
+    prompt_version: str
+    sources: list[SourceResponse]
 
 
 class IndexResponse(BaseModel):
@@ -114,3 +142,30 @@ async def _save_temp_pdf(file: UploadFile) -> Path:
     ) as temp_file:
         temp_file.write(content)
         return Path(temp_file.name)
+
+
+@router.post("/ask", response_model=AskResponse)
+async def ask_question(
+    request: AskRequest,
+) -> AskResponse:
+    try:
+        result = await rag_service.answer(
+            question=request.question,
+            top_k=request.top_k,
+        )
+
+        return AskResponse(
+            question=request.question,
+            answer=result.answer,
+            prompt_version=result.prompt_version,
+            sources=[
+                SourceResponse(**source)
+                for source in result.sources
+            ],
+        )
+
+    except RuntimeError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=str(exc),
+        ) from exc

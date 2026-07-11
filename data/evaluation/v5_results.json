@@ -1,0 +1,197 @@
+[
+  {
+    "question": "For state tamilnadu, How many well-being leaves are available?",
+    "expected_status": "answered",
+    "answer": "For associates based in Tamil Nadu, the available well-being leaves are **5 days of base wellbeing leave** as specified in the policy context [Page 8]. Additional sick leave (7 days) is a separate category and not considered part of the \"well-being leaves\" under this context. \n\nAnswer: 5 days [Page 8].",
+    "prompt_version": "rag_answer_v1",
+    "sources": [
+      {
+        "chunk_id": "page-9-chunk-1",
+        "page_number": 9,
+        "section_title": null,
+        "score": 0.6256
+      },
+      {
+        "chunk_id": "page-8-chunk-3",
+        "page_number": 8,
+        "section_title": "**Key features**",
+        "score": 0.5447
+      },
+      {
+        "chunk_id": "page-8-chunk-2",
+        "page_number": 8,
+        "section_title": "**Key features**",
+        "score": 0.5236
+      },
+      {
+        "chunk_id": "page-2-chunk-6",
+        "page_number": 2,
+        "section_title": "**Leave summary**",
+        "score": 0.5137
+      },
+      {
+        "chunk_id": "page-4-chunk-2",
+        "page_number": 4,
+        "section_title": null,
+        "score": 0.4864
+      }
+    ],
+    "request_status": "success"
+  },
+  {
+    "question": "what is the minimum eligibility to apply for maternity leave for women employees?",
+    "expected_status": "answered",
+    "answer": "The minimum eligibility to apply for Maternity Leave for women employees is **80 days of service**. This requirement applies to all women seeking Maternity Leave, as stated in the context [Page 9]. \n\nCitations:  \n[Page 9]  \n[Page 10]",
+    "prompt_version": "rag_answer_v1",
+    "sources": [
+      {
+        "chunk_id": "page-9-chunk-3",
+        "page_number": 9,
+        "section_title": "**Eligibility**",
+        "score": 0.7128
+      },
+      {
+        "chunk_id": "page-10-chunk-1",
+        "page_number": 10,
+        "section_title": null,
+        "score": 0.6099
+      },
+      {
+        "chunk_id": "page-10-chunk-5",
+        "page_number": 10,
+        "section_title": "**Eligibility**",
+        "score": 0.6072
+      },
+      {
+        "chunk_id": "page-3-chunk-1",
+        "page_number": 3,
+        "section_title": null,
+        "score": 0.5668
+      },
+      {
+        "chunk_id": "page-12-chunk-4",
+        "page_number": 12,
+        "section_title": "**Key features**",
+        "score": 0.5569
+      }
+    ],
+    "request_status": "success"
+  },
+  {
+    "question": "How Loss of pay is calculated for employees?",
+    "expected_status": "answered",
+    "answer": "Loss of Pay (LOP) is calculated based on the total gross salary of the employee, and if the leave duration is seven days or longer, public holidays and weekly holidays are included in the calculation. The exact formula is not explicitly detailed in the provided context, but the components are specified as the total gross salary. \n\n[Citation: Page 16]",
+    "prompt_version": "rag_answer_v1",
+    "sources": [
+      {
+        "chunk_id": "page-16-chunk-3",
+        "page_number": 16,
+        "section_title": "**Loss of Pay**",
+        "score": 0.5122
+      },
+      {
+        "chunk_id": "page-16-chunk-6",
+        "page_number": 16,
+        "section_title": "**Eligibility**",
+        "score": 0.4857
+      },
+      {
+        "chunk_id": "page-16-chunk-5",
+        "page_number": 16,
+        "section_title": "**Policy**",
+        "score": 0.4726
+      },
+      {
+        "chunk_id": "page-7-chunk-3",
+        "page_number": 7,
+        "section_title": "**Leave Encashment**",
+        "score": 0.434
+      },
+      {
+        "chunk_id": "page-15-chunk-4",
+        "page_number": 15,
+        "section_title": "**Salary and Benefits**",
+        "score": 0.4064
+      }
+    ],
+    "request_status": "success"
+  },
+  {
+    "question": "Does shoulder surgery leaves comes under injury leave?",
+    "expected_status": "abstain",
+    "answer": "Yes, shoulder surgery leaves would fall under **Work Related Accident/Injury Leave** as per the policy. The policy explicitly states that this leave is provided for injuries occurring during work due to the nature of the job or while commuting to/from work [Page 17]. Since shoulder surgery is a work-related injury (assuming it is part of the job duties), it qualifies under this leave. \n\nCitation: [Page 17]",
+    "prompt_version": "rag_answer_v1",
+    "sources": [
+      {
+        "chunk_id": "page-11-chunk-5",
+        "page_number": 11,
+        "section_title": "**Assigning Employees to Accounts and Projects after Maternity, Surrogacy / Commissioning, Adoption or Parental Leave**",
+        "score": 0.4457
+      },
+      {
+        "chunk_id": "page-17-chunk-2",
+        "page_number": 17,
+        "section_title": "**Policy**",
+        "score": 0.3979
+      },
+      {
+        "chunk_id": "page-17-chunk-1",
+        "page_number": 17,
+        "section_title": null,
+        "score": 0.3949
+      },
+      {
+        "chunk_id": "page-16-chunk-7",
+        "page_number": 16,
+        "section_title": "**Work Related Accident/ Injury Leave**",
+        "score": 0.3941
+      },
+      {
+        "chunk_id": "page-5-chunk-3",
+        "page_number": 5,
+        "section_title": "**Key features**",
+        "score": 0.3745
+      }
+    ],
+    "request_status": "success"
+  },
+  {
+    "question": "How compensatory leaves can be applied for employees?",
+    "expected_status": "abstain",
+    "answer": "Compensatory leaves can be applied for employees when they are required to work during their weekly off or public holidays. This leave type acknowledges the employee’s commitment and allows them to take necessary rest [Page 17]. The application process is based on the employer’s policy regarding leave accrual and usage, with specific conditions such as the number of leave days earned and the employee’s tenure [Page 5].",
+    "prompt_version": "rag_answer_v1",
+    "sources": [
+      {
+        "chunk_id": "page-17-chunk-4",
+        "page_number": 17,
+        "section_title": "**Compensatory Leave**",
+        "score": 0.5624
+      },
+      {
+        "chunk_id": "page-5-chunk-5",
+        "page_number": 5,
+        "section_title": "**Leave Lapse and Accumulation**",
+        "score": 0.5257
+      },
+      {
+        "chunk_id": "page-10-chunk-3",
+        "page_number": 10,
+        "section_title": "**Accumulation and Encashment**",
+        "score": 0.523
+      },
+      {
+        "chunk_id": "page-6-chunk-3",
+        "page_number": 6,
+        "section_title": "**<u>For employee who moves onsite on long term assignment:</u>**",
+        "score": 0.5107
+      },
+      {
+        "chunk_id": "page-14-chunk-2",
+        "page_number": 14,
+        "section_title": "**Eligibility**",
+        "score": 0.5099
+      }
+    ],
+    "request_status": "success"
+  }
+]
